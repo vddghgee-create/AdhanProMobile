@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AdhanProMobile.MainPage"
+             BackgroundColor="{StaticResource Background}">
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="30">
+            <Label Text="نظام الأذان والإقامة"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Primary}"
+                   HorizontalOptions="Center"/>
+
+            <Label x:Name="LblCurrentTime"
+                   FontSize="48"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Text}"
+                   HorizontalOptions="Center"/>
+
+            <StackLayout Spacing="5">
+                <Label Text="الصلاة القادمة"
+                       FontSize="18"
+                       TextColor="{StaticResource Secondary}"
+                       HorizontalOptions="Center"/>
+                <Label x:Name="LblNextPrayer"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Primary}"
+                       HorizontalOptions="Center"/>
+                <Label x:Name="LblTimeRemaining"
+                       FontSize="36"
+                       FontAttributes="Bold"
+                       TextColor="#2ECC71"
+                       HorizontalOptions="Center"/>
+            </StackLayout>
+
+            <CollectionView x:Name="PrayerTimesList"
+                            HeightRequest="300">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="10" ColumnDefinitions="*,*">
+                            <Label Text="{Binding Name}"
+                                   TextColor="{StaticResource Text}"
+                                   FontSize="18"/>
+                            <Label Grid.Column="1"
+                                   Text="{Binding Time}"
+                                   TextColor="{StaticResource Primary}"
+                                   FontSize="18"
+                                   HorizontalOptions="End"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Text="⚙ الإعدادات"
+                        BackgroundColor="#34495E"
+                        TextColor="{StaticResource Text}"
+                        Clicked="OnSettingsClicked"/>
+                <Button Grid.Column="1"
+                        Text="🔊 اختبار الأذان"
+                        BackgroundColor="{StaticResource Secondary}"
+                        TextColor="{StaticResource Text}"
+                        Clicked="OnTestAdhanClicked"/>
+            </Grid>
+
+            <Label Text="هذا التطبيق صدقة جارية نسألكم الدعاء"
+                   FontSize="12"
+                   FontAttributes="Italic"
+                   TextColor="#95A5A6"
+                   HorizontalOptions="Center"
+                   Margin="0,20,0,0"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

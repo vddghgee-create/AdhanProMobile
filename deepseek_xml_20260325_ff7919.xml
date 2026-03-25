@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AdhanProMobile.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <Color x:Key="Primary">#3498DB</Color>
+            <Color x:Key="Secondary">#F1C40F</Color>
+            <Color x:Key="Background">#2C3E50</Color>
+            <Color x:Key="Text">#FFFFFF</Color>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
